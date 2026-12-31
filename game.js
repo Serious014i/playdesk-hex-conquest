@@ -527,7 +527,7 @@
     winsVal.textContent = "3";
     updateUI();
     showBanner("YOU (28) vs CRIMSON (19) — CAPTURED!");
-    render();
+    requestAnimationFrame(loop);
   } else {
     requestAnimationFrame(loop);
   }
