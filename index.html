@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hex Conquest</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./sandbox-shim.js"></script>
+  <script defer src="./ads.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="topbar">
+      <div class="tb-left">
+        <div class="brand">HEX CONQUEST</div>
+        <div class="pill"><span class="lbl">TURN</span><strong id="turnVal">1</strong></div>
+        <div class="pill"><span class="lbl">WINS</span><strong id="winsVal">0</strong></div>
+        <div id="statusPill" class="pill status"><strong id="statusText">YOUR TURN</strong></div>
+      </div>
+      <div class="tb-right">
+        <button id="endTurnBtn" class="btn-pri-sm" type="button">END TURN</button>
+        <button id="newMapBtn" class="btn-sm" type="button">NEW MAP</button>
+        <button id="muteBtn" class="btn-sm" type="button">SFX ON</button>
+      </div>
+    </div>
+
+    <div id="stage">
+      <canvas id="gameCanvas"></canvas>
+      <div id="rollBanner" class="roll-banner hidden"></div>
+    </div>
+
+    <div id="bottomBar">
+      <div id="factionsRow" class="factions"></div>
+      <div class="tip">Select your hex (2+ dice) &rarr; click adjacent enemy to attack · Space ends turn</div>
+    </div>
+
+    <div id="resultOverlay" class="overlay hidden">
+      <div class="card">
+        <div id="resEyebrow" class="eyebrow">CAMPAIGN COMPLETE</div>
+        <h2 id="resTitle">VICTORY!</h2>
+        <p id="resSub" class="sub">You conquered the entire archipelago.</p>
+        <button id="playAgainBtn" class="btn-pri" type="button">NEXT CAMPAIGN</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

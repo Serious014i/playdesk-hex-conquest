@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070d19;
+  color: #e6f2ff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #10203a 0%, #070d19 78%);
+}
+
+#topbar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(6px, 1.2vmin, 12px) clamp(8px, 1.6vmin, 18px);
+  background: rgba(8, 15, 29, 0.9);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  flex-wrap: wrap;
+}
+
+.tb-left, .tb-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 1vmin, 10px);
+}
+
+.brand {
+  font-size: clamp(13px, 2vmin, 18px);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #38bdf8, #facc15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill {
+  background: rgba(18, 30, 56, 0.8);
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  border-radius: 999px;
+  padding: clamp(3px, 0.6vmin, 5px) clamp(8px, 1.3vmin, 12px);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.pill .lbl {
+  font-size: clamp(8px, 1.1vmin, 10px);
+  color: #7ea3cc;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pill strong {
+  font-size: clamp(11px, 1.5vmin, 14px);
+  font-weight: 800;
+}
+
+.pill.status {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7ee8fa;
+}
+
+.btn-sm, .btn-pri-sm {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: clamp(5px, 0.8vmin, 7px) clamp(10px, 1.4vmin, 14px);
+  font-size: clamp(10px, 1.4vmin, 12px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(103, 232, 249, 0.3);
+  background: rgba(18, 30, 56, 0.88);
+  color: #d8eeff;
+}
+
+.btn-pri-sm {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  color: #050a14;
+  border: none;
+}
+
+.btn-pri-sm:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.roll-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 14, 28, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: clamp(11px, 1.6vmin, 14px);
+  font-weight: 800;
+  color: #fef08a;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#bottomBar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(5px, 1vmin, 9px) clamp(10px, 1.6vmin, 18px);
+  background: rgba(8, 15, 29, 0.86);
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  flex-wrap: wrap;
+}
+
+.factions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.fac-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(10px, 1.4vmin, 12px);
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fac-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tip {
+  font-size: clamp(10px, 1.3vmin, 12px);
+  color: #7ea0c4;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 9, 20, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card {
+  width: min(390px, 90vw);
+  background: rgba(11, 20, 40, 0.96);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #5eead4;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: clamp(22px, 4vmin, 32px);
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.sub {
+  font-size: 14px;
+  color: #9fbce0;
+  margin-bottom: 18px;
+}
+
+.btn-pri {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 28px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  color: #050a14;
+}
